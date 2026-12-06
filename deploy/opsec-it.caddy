@@ -36,6 +36,15 @@ opsec-it.fr {
 		# d'opsec-it.fr. À décider consciemment, pas par réflexe de scoring.
 		Strict-Transport-Security "max-age=31536000; includeSubDomains"
 		-Server
+		# Caddy ajoute « Via: 1.1 Caddy » à toute réponse relayée : même
+		# renseignement que Server, par une autre porte.
+		-Via
+		# Purement informatif (HIT/MISS du cache de Next). Les autres x-nextjs-*
+		# ne sont PAS retirés : le routeur de Next les lit dans le navigateur
+		# (x-nextjs-stale-time règle la durée du cache de navigation,
+		# x-nextjs-prerender et x-nextjs-postponed son comportement). Un
+		# « -X-Nextjs-* » global casserait la navigation sans erreur visible.
+		-X-Nextjs-Cache
 	}
 
 	# Les autres en-têtes (CSP, Permissions-Policy, X-Frame-Options, nosniff,
@@ -53,5 +62,11 @@ opsec-it.fr {
 # https://opsec-it.fr en dur (app/sitemap.ts, app/robots.ts, app/[locale]/layout.tsx).
 # Servir le site sous www en plus créerait du contenu dupliqué contredisant le sitemap.
 www.opsec-it.fr {
+	# Ce bloc ne passe pas par l'application : sans ces lignes, la redirection
+	# partait sans HSTS et avec « Server: Caddy ».
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		-Server
+	}
 	redir https://opsec-it.fr{uri} permanent
 }
