@@ -67,7 +67,7 @@
     "kicker": "Expertise & Services",
     "title": "Ce que j'apporte à votre structure",
     "intro": "Des prestations adaptées aux associations et PME : pragmatiques, documentées, sans jargon. Vous n'avez pas besoin d'un DSI à plein temps : vous avez besoin d'un interlocuteur technique de confiance.",
-    "pricingNote": "Deux points de départ chiffrés : diagnostic sécurité simplifié à partir de 500 € (59 700 F CFP), audit complet à partir de 900 € (107 400 F CFP). Au-delà, le prix dépend de votre parc et se fixe après un premier échange sur votre installation. Devis gratuit et sans engagement. Prix nets, TVA non applicable (art. 293 B du CGI). Et si vous cherchez le site et la sécurité ensemble, les <packs>packs</packs> couvrent les cas les plus courants.",
+    "pricingNote": "Deux points de départ chiffrés : diagnostic sécurité simplifié à partir de 500 € (59 700 F CFP), audit complet à partir de 900 € (107 400 F CFP). Au-delà, le prix dépend de votre parc et se fixe après un premier échange sur votre installation. Devis gratuit et sans engagement. Prix nets, TVA non applicable (art. 293 B du CGI). Et si vous cherchez le site et la sécurité ensemble, les <packs>packs</packs> couvrent les cas les plus courants.",
     "items": [
       { "title": "Diagnostic sécurité",            "description": "État des lieux de votre installation : points faibles, mauvaises configurations et axes d'amélioration. Rapport clair avec recommandations priorisées.", "tags": ["Analyse", "Recommandations", "Rapport"] },
       { "title": "Administration systèmes",        "description": "Gestion de vos serveurs Linux/Windows, routeurs et firewalls. Supervision avec Zabbix, mises à jour et interventions rapides.",                                              "tags": ["Linux", "Windows Server", "Zabbix"] },
@@ -87,7 +87,7 @@
       { "title": "Site multi-pages",   "description": "Site structuré de 3 à 5 pages, sans CMS. Idéal pour les structures dont le contenu évolue peu : présentation, équipe, contact.",                "tags": ["3–5 pages", "Statique", "Responsive"] },
       { "title": "Design & identité",  "description": "Création de charte graphique, maquettes et intégration. Un site à votre image, cohérent avec votre communication.",                              "tags": ["UI/UX", "Charte graphique", "Figma"] },
       { "title": "SEO & performance",  "description": "Optimisation du référencement naturel et des performances : Core Web Vitals, balises, sitemap. Pour être trouvé sur Google.",                    "tags": ["SEO", "Core Web Vitals", "Lighthouse"] },
-      { "title": "Refonte",            "description": "Modernisation d'un site existant : nouveau design, migration technique, amélioration des performances et de l'accessibilité.",                  "tags": ["Migration", "Accessibilité", "Performance"] },
+      { "title": "Reprise de site",    "description": "Votre site est sur Wix ou une IA l'a écrit ? Je le reprends : diagnostic, rapatriement chez l'hébergeur de votre choix, et un code qui devient le vôtre. Refonte comprise si besoin.", "tags": ["Wix", "Sites IA", "Rapatriement"] },
       { "title": "Maintenance",        "description": "Mises à jour régulières, sauvegardes automatiques, surveillance de disponibilité et corrections rapides. Votre site entre de bonnes mains.",     "tags": ["Hébergement", "Backup", "Support"] }
     ],
     "openSource": {
@@ -102,6 +102,32 @@
       "clone": "git clone https://github.com/opsec-it/opsec-it",
       "repoLabel": "Voir le code de ce site",
       "licenseLabel": "AGPL-3.0"
+    },
+
+    "reprise": {
+      "kicker": "Reprise de site",
+      "title": "Votre site est sur Wix, ou une IA l'a écrit ?",
+      "intro": "Ces outils permettent de démarrer vite, et c'était un bon choix. Quand vient le moment de posséder votre site, d'en confier la sécurité à quelqu'un ou d'aller plus loin que la plateforme, je le reprends.",
+      "cases": [
+        {
+          "title": "Site Wix, Squarespace, Jimdo…",
+          "description": "Ces plateformes ne livrent pas le code. Je reconstruis le site à partir de votre contenu, avec des redirections page par page pour garder votre référencement.",
+          "price": "Diagnostic à partir de 500 € (59 700 F CFP), puis reconstruction au tarif de la grille ci-dessous"
+        },
+        {
+          "title": "Code généré par une IA (Lovable, Bolt, v0…)",
+          "description": "Je relis le code : clés d'accès exposées, base de données ouverte, dépendances jamais mises à jour. Le diagnostic dit s'il se reprend ou s'il vaut mieux le reconstruire.",
+          "price": "Audit complet à partir de 900 € (107 400 F CFP), correctifs sur devis"
+        }
+      ],
+      "stepsTitle": "Comment ça se passe",
+      "steps": [
+        "Diagnostic : nom de domaine, mails, données des formulaires, référencement, droits sur les images. Rapport écrit et devis.",
+        "Rapatriement : les mails d'abord, le domaine ensuite, pour qu'aucun message ne se perde. Le code est à vous, hébergé où vous voulez.",
+        "Maintenance Essentiel ou Sérénité, si vous le souhaitez."
+      ],
+      "terms": "Le diagnostic est déduit du rapatriement s'il est signé sous 60 jours. Le déplacement des boîtes mail se chiffre à part, selon leur nombre et leur historique.",
+      "cta": "Demander un diagnostic de reprise"
     },
 
     "pricing": {
@@ -222,6 +248,7 @@
         "priceXpf": "495 200 F CFP",
         "listPrice": "4 600 €",
         "saving": "450 €",
+        "note": "Site déjà en ligne ? Ce pack existe aussi en reprise, diagnostic de reprise inclus.",
         "description": "Pour une pension, un hôtel ou un centre de plongée qui prend des réservations : un site que vous mettez à jour vous-même, et la sécurisation des données que vos clients vous confient.",
         "features": [
           "Site jusqu'à 5 pages avec back-office intégré",
@@ -328,6 +355,7 @@
       { "value": "administration", "label": "Administration systèmes & réseaux" },
       { "value": "cloud",          "label": "Cloud & virtualisation" },
       { "value": "creation-web",   "label": "Création de site web" },
+      { "value": "reprise",        "label": "Reprise de site (Wix, site généré par IA)" },
       { "value": "pack",           "label": "Pack (site + sécurité)" },
       { "value": "urgence",        "label": "Urgence / Incident en cours" },
       { "value": "autre",          "label": "Autre demande" }

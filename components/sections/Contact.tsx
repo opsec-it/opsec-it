@@ -31,7 +31,7 @@ export default function Contact() {
         nom:     z.string().min(2, tErr("name")).max(100),
         societe: z.string().min(2, tErr("org")).max(150),
         email:   z.string().email(tErr("email")).max(200),
-        objet:   z.enum(["audit", "administration", "cloud", "creation-web", "pack", "urgence", "autre"]),
+        objet:   z.enum(["audit", "administration", "cloud", "creation-web", "reprise", "pack", "urgence", "autre"]),
         message: z.string().min(20, tErr("message")).max(5000),
         // Honeypot : accepté rempli côté client aussi. Avec `.max(0)`, un
         // gestionnaire de mots de passe qui remplit le champ bloquait la

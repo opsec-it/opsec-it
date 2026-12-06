@@ -10,7 +10,8 @@ import { Link } from "@/i18n/navigation";
 import { REPO_URL, LICENSE_SPDX } from "@/lib/site";
 
 // L'ordre doit correspondre à messages.creationWeb.items :
-// vitrine, multi-pages, design, SEO, refonte, maintenance.
+// vitrine, multi-pages, design, SEO, reprise de site, maintenance.
+// (L'icône « redesign » sert la tuile Reprise, qui a remplacé Refonte.)
 const ICONS: TikiIconName[] = [
   "landing-page", "multipage-site", "design-branding",
   "seo-performance", "redesign", "maintenance-support",
@@ -95,6 +96,9 @@ export default function CreationWeb() {
   const tiers = tp.raw("tiers") as Tier[];
   const maintenanceTiers = tp.raw("maintenanceTiers") as Tier[];
   const osPoints = tOs.raw("points") as { title: string; description: string }[];
+  const tR = useTranslations("creationWeb.reprise");
+  const repriseCases = tR.raw("cases") as { title: string; description: string; price: string }[];
+  const repriseSteps = tR.raw("steps") as string[];
 
   return (
     <SectionWrapper id="creation-web" className="relative overflow-hidden pt-32 pb-28 bg-surf">
@@ -150,6 +154,53 @@ export default function CreationWeb() {
               <span className="text-ink-dim font-normal">· {LICENSE_SPDX}</span>
             </a>
           </div>
+        </div>
+
+        {/* Reprise de site — pour les sites Wix ou générés par une IA. Placé juste
+            avant la grille, à laquelle son texte renvoie (« ci-dessous ») : la
+            reconstruction d'un site Wix se facture au tarif de la grille. Règles
+            arrêtées le 2026-12-06 : diagnostic déduit s'il est suivi d'un
+            rapatriement signé sous 60 jours ; le diagnostic peut conclure à une
+            reconstruction plutôt qu'à une reprise ; mails toujours sur devis. */}
+        <div id="reprise" className="scroll-mt-24 rounded-2xl border border-border bg-surf-mid p-8 md:p-10 mb-14">
+          <span className="inline-block text-amber text-sm font-semibold uppercase tracking-widest mb-3">
+            {tR("kicker")}
+          </span>
+          <h3 className="text-2xl md:text-3xl font-black text-ink mb-3 leading-tight">
+            {tR("title")}
+          </h3>
+          <p className="text-ink-soft leading-relaxed max-w-2xl mb-8">{tR("intro")}</p>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mb-8">
+            {repriseCases.map(c => (
+              <div key={c.title} className="rounded-xl border border-border bg-surf p-6 flex flex-col">
+                <p className="text-base font-bold text-ink mb-2">{c.title}</p>
+                <p className="text-sm text-ink-soft leading-relaxed mb-4 flex-1">{c.description}</p>
+                <p className="text-sm font-semibold text-blue">{c.price}</p>
+              </div>
+            ))}
+          </div>
+
+          <p className="text-sm font-bold text-ink mb-4">{tR("stepsTitle")}</p>
+          <ol className="flex flex-col gap-3 mb-6 max-w-3xl">
+            {repriseSteps.map((s, i) => (
+              <li key={s} className="flex items-start gap-3">
+                <span className="w-6 h-6 rounded-full bg-blue text-surf text-xs font-bold flex items-center justify-center flex-shrink-0">
+                  {i + 1}
+                </span>
+                <span className="text-sm text-ink-soft leading-relaxed">{s}</span>
+              </li>
+            ))}
+          </ol>
+
+          <p className="text-xs text-ink-dim max-w-3xl mb-6">{tR("terms")}</p>
+
+          <Link
+            href="/#contact"
+            className="inline-flex items-center justify-center rounded-xl bg-blue text-surf text-sm font-semibold hover:bg-blue/90 hover:shadow-md hover:shadow-blue/30 transition-all min-h-11 px-5 py-2.5"
+          >
+            {tR("cta")}
+          </Link>
         </div>
 
         {/* Tarifs */}

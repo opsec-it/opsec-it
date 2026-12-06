@@ -87,7 +87,7 @@
       { "title": "Multi-page site",    "description": "Structured site of 3 to 5 pages, no CMS. Ideal for organizations with stable content: about, team, contact.",                  "tags": ["3–5 pages", "Static", "Responsive"] },
       { "title": "Design & branding",  "description": "Brand guidelines, mockups and implementation. A site that reflects you, consistent with your communication.",                  "tags": ["UI/UX", "Brand guide", "Figma"] },
       { "title": "SEO & performance",  "description": "Natural search and performance optimization: Core Web Vitals, tags, sitemap. To be found on Google.",                          "tags": ["SEO", "Core Web Vitals", "Lighthouse"] },
-      { "title": "Redesign",           "description": "Modernization of an existing site: new design, technical migration, improved performance and accessibility.",                  "tags": ["Migration", "Accessibility", "Performance"] },
+      { "title": "Site takeover",      "description": "Is your site on Wix, or was it written by an AI? I take it over: assessment, migration to the host of your choice, and code that becomes yours. Redesign included if needed.", "tags": ["Wix", "AI-built sites", "Migration"] },
       { "title": "Maintenance",        "description": "Regular updates, automatic backups, availability monitoring and rapid fixes. Your site in good hands.",                          "tags": ["Hosting", "Backup", "Support"] }
     ],
     "openSource": {
@@ -102,6 +102,32 @@
       "clone": "git clone https://github.com/opsec-it/opsec-it",
       "repoLabel": "See this site's code",
       "licenseLabel": "AGPL-3.0"
+    },
+
+    "reprise": {
+      "kicker": "Site takeover",
+      "title": "Is your site on Wix, or did an AI write it?",
+      "intro": "These tools get you started fast, and that was a sound choice. When the time comes to own your site, hand its security to someone, or go beyond what the platform allows, I take it over.",
+      "cases": [
+        {
+          "title": "Wix, Squarespace, Jimdo… sites",
+          "description": "These platforms don't hand over the code. I rebuild the site from your content, with page-by-page redirects so you keep your search ranking.",
+          "price": "Assessment from €500 (59,700 CFP), then rebuild at the prices listed below"
+        },
+        {
+          "title": "AI-generated code (Lovable, Bolt, v0…)",
+          "description": "I review the code: exposed access keys, an open database, dependencies never updated. The assessment says whether it can be taken over or is better rebuilt.",
+          "price": "Full audit from €900 (107,400 CFP), fixes quoted separately"
+        }
+      ],
+      "stepsTitle": "How it works",
+      "steps": [
+        "Assessment: domain name, email, form data, search ranking, image rights. Written report and quote.",
+        "Migration: email first, then the domain, so no message gets lost. The code is yours, hosted wherever you want.",
+        "Essential or Peace of mind maintenance, if you wish."
+      ],
+      "terms": "The assessment is deducted from the migration if it is signed within 60 days. Moving mailboxes is quoted separately, depending on how many there are and their history.",
+      "cta": "Request a takeover assessment"
     },
 
     "pricing": {
@@ -222,6 +248,7 @@
         "priceXpf": "495,200 CFP",
         "listPrice": "€4,600",
         "saving": "€450",
+        "note": "Already have a site? This package is also available as a takeover, assessment included.",
         "description": "For a guesthouse, hotel or dive centre taking bookings: a site you update yourself, and proper protection for the data your guests hand over.",
         "features": [
           "Up to 5 pages with a built-in back-office",
@@ -328,6 +355,7 @@
       { "value": "administration", "label": "Systems & network administration" },
       { "value": "cloud",          "label": "Cloud & virtualization" },
       { "value": "creation-web",   "label": "Website creation" },
+      { "value": "reprise",        "label": "Site takeover (Wix, AI-built site)" },
       { "value": "pack",           "label": "Package (site + security)" },
       { "value": "urgence",        "label": "Emergency / Ongoing incident" },
       { "value": "autre",          "label": "Other request" }
