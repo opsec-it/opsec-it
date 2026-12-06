@@ -12,10 +12,14 @@
 # Le certificat Let's Encrypt est obtenu et renouvelé automatiquement, à condition que
 # le DNS d'opsec-it.fr et de www pointe sur cette machine.
 #
-# L'adresse IP du serveur n'est volontairement écrite nulle part dans ce dépôt,
-# qui est public : la garder hors du code ne protège rien en soi (un DNS suffit à
+# L'adresse IP du serveur n'est plus écrite dans les fichiers de ce dépôt, qui
+# est public : la garder hors du code ne protège rien en soi (un DNS suffit à
 # la retrouver) mais évite de l'associer à un inventaire de la stack, des chemins
 # et des ports. À conserver dans ~/.ssh/config, pas ici.
+#
+# Elle reste lisible dans l'HISTORIQUE (commits de juillet et août 2026, avant
+# cette règle). Assumé : réécrire l'historique d'un dépôt public casserait les
+# clones existants sans rien cacher de ce qu'un `dig` donne déjà.
 
 opsec-it.fr {
 	# Next.js écoute en clair sur la boucle locale uniquement (cf. deploy/docker-compose.yml).

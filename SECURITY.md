@@ -23,8 +23,11 @@ correctif n'est pas en ligne.
   de contact (`app/api/contact/route.ts`)
 - Défaut de configuration exposant des données : en-têtes (`next.config.ts`),
   vhost Caddy (`deploy/opsec-it.caddy`), conteneur (`deploy/docker-compose.yml`)
-- Secret laissé dans le dépôt ou dans l'historique — c'est vérifié, mais une paire
-  d'yeux de plus ne fait pas de mal
+- Secret laissé dans le dépôt ou dans l'historique — balayé le 2026-12-06, aucune
+  clé ni mot de passe trouvé, mais une paire d'yeux de plus ne fait pas de mal.
+  L'historique porte en revanche l'adresse IP du serveur et une adresse e-mail
+  personnelle, retirées des fichiers depuis : c'est connu, et ni l'une ni l'autre
+  n'est un secret (DNS public pour la première, auteur des commits pour la seconde)
 - Fuite de données personnelles au regard du RGPD
 
 ## Ce qui ne m'intéresse pas

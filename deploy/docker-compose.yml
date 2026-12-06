@@ -33,8 +33,9 @@ services:
       # quand même "success" au visiteur (app/api/contact/route.ts). Les messages
       # sont alors dans `docker compose logs`, pas dans la boîte mail.
       - RESEND_API_KEY=${RESEND_API_KEY:-}
-      # Destinataire des messages du formulaire. Hors du dépôt, qui est public :
-      # c'est une boîte personnelle, elle n'a rien à faire sur github.com.
+      # Destinataire des messages du formulaire. Hors des fichiers du dépôt, qui
+      # est public : c'est une boîte personnelle. L'historique la porte encore
+      # (elle était en dur jusqu'en août 2026) ; on évite seulement de la remettre.
       # Absente = même repli que ci-dessus (journal, pas d'envoi).
       - CONTACT_TO=${CONTACT_TO:-}
       # Expéditeur. Doit appartenir à un domaine vérifié chez Resend ; tant que

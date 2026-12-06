@@ -43,8 +43,9 @@ dans les logs **et répond quand même « message envoyé » au visiteur**
 (`app/api/contact/route.ts`). Acceptable en dev, silencieux et coûteux en prod :
 les messages sont dans `docker compose logs`, pas dans la boîte mail.
 
-`CONTACT_TO` n'est pas en dur dans le code parce que ce dépôt est public et que le
-destinataire est une boîte personnelle. Les trois variables sont lues au runtime —
+`CONTACT_TO` n'est plus en dur dans le code parce que ce dépôt est public et que le
+destinataire est une boîte personnelle (elle l'a été jusqu'en août 2026, et
+l'historique la garde). Les trois variables sont lues au runtime —
 les renseigner dans `deploy/.env` puis
 `docker compose -f deploy/docker-compose.yml up -d` suffit, sans rebuild.
 

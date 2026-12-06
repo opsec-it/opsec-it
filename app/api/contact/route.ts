@@ -17,8 +17,9 @@ const schema = z.object({
   website: z.string().max(200).optional(),
 });
 
-// Adresses du formulaire. Elles ne sont PAS en dur : le depot est public, et le
+// Adresses du formulaire. Elles ne sont PLUS en dur : le depot est public, et le
 // destinataire est une boite personnelle. Valeurs lues au runtime, cf. deploy/.env.
+// (Le destinataire l'a ete jusqu'en aout 2026 : l'historique le garde.)
 //
 // CONTACT_FROM doit appartenir a un domaine verifie chez Resend. Tant que
 // opsec-it.fr ne l'est pas, le repli reste l'expediteur bac a sable
