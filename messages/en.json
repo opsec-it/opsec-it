@@ -67,7 +67,7 @@
     "kicker": "Expertise & Services",
     "title": "What I bring to your organization",
     "intro": "Services tailored to nonprofits and SMBs: pragmatic, documented, jargon-free. You don't need a full-time IT director: you need a trusted technical partner.",
-    "pricingNote": "These are quoted after a first conversation about your setup: the price depends on your estate, not on a catalogue. Free quote, no commitment. And if you need the website and the security work together, the <packs>packages</packs> cover the most common cases.",
+    "pricingNote": "Two fixed starting points: simplified security check-up from €500 (59,700 CFP), full security audit from €900 (107,400 CFP). Beyond that, the price depends on your estate and is set after a first conversation about your setup. Free quote, no commitment. Net prices, VAT not applicable (French tax code, art. 293 B). And if you need the website and the security work together, the <packs>packages</packs> cover the most common cases.",
     "items": [
       { "title": "Security check-up",           "description": "Review of your setup: weak points, misconfigurations and improvement areas. Clear report with prioritized recommendations.",                                  "tags": ["Analysis", "Recommendations", "Report"] },
       { "title": "Systems administration",      "description": "Management of your Linux/Windows servers, routers and firewalls. Monitoring with Zabbix, updates and rapid response.",                                       "tags": ["Linux", "Windows Server", "Zabbix"] },
@@ -144,6 +144,7 @@
         }
       ],
       "ownershipNote": "In all three cases, your site's code is delivered to you under a free licence: no subscription is needed to keep it online.",
+      "vatNote": "Net prices: VAT not applicable (French tax code, art. 293 B).",
       "maintenanceTitle": "Maintenance & hosting",
       "maintenanceIntro": "Your site in good hands: two monthly plans, no commitment.",
       "maintenanceTiers": [
@@ -178,6 +179,7 @@
     "title": "The website and the security work in one quote",
     "intro": "A brand-new website sitting on a leaking setup protects no one. These three packages bundle web design and security into a single engagement, for less than the two bought separately. They cover the most common situations; anything else is quoted individually.",
     "listLabel": "Bought separately",
+    "vatNote": "Net prices: VAT not applicable (French tax code, art. 293 B).",
     "savingLabel": "you save",
     "ctaLabel": "Ask about this package",
     "items": [
@@ -190,7 +192,7 @@
         "note": "Registered nonprofits only",
         "description": "For a nonprofit starting from scratch: a clean showcase site, a first look at its security, and a month to settle in without worrying about hosting.",
         "features": [
-          "One-page showcase site, at the nonprofit rate",
+          "One-page showcase site at the nonprofit rate (€800 instead of €1,200)",
           "Simplified security check-up, with a written report",
           "1 month of hosting and maintenance included",
           "GDPR-compliant contact form",
@@ -244,7 +246,7 @@
       "Reply within 24 business hours, first intervention scheduled within 48 to 72 hours."
     ],
     "alacarteTitle": "None of them fits?",
-    "alacarteBody": "Everything is available separately: web design has its own price list, and the security work is quoted after a first conversation about your setup.",
+    "alacarteBody": "Everything is available separately: web design has its own price list, and the security work starts at €500 for a simplified check-up and €900 for a full audit.",
     "alacarteWeb": "See web pricing",
     "alacarteServices": "See security services"
   },

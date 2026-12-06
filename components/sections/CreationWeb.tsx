@@ -190,6 +190,10 @@ export default function CreationWeb() {
           ))}
         </div>
 
+        {/* Micro-entreprise en franchise de TVA : sans cette ligne, un client pro
+            se demande si les montants sont HT ou TTC. Ils sont nets. */}
+        <p className="text-xs text-ink-dim mt-5 max-w-3xl">{tp("vatNote")}</p>
+
       </div>
     </SectionWrapper>
   );

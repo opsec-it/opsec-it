@@ -67,7 +67,7 @@
     "kicker": "Expertise & Services",
     "title": "Ce que j'apporte à votre structure",
     "intro": "Des prestations adaptées aux associations et PME : pragmatiques, documentées, sans jargon. Vous n'avez pas besoin d'un DSI à plein temps : vous avez besoin d'un interlocuteur technique de confiance.",
-    "pricingNote": "Ces prestations se chiffrent après un premier échange sur votre installation : le prix dépend de votre parc, pas d'un catalogue. Devis gratuit et sans engagement. Et si vous cherchez le site et la sécurité ensemble, les <packs>packs</packs> couvrent les cas les plus courants.",
+    "pricingNote": "Deux points de départ chiffrés : diagnostic sécurité simplifié à partir de 500 € (59 700 F CFP), audit complet à partir de 900 € (107 400 F CFP). Au-delà, le prix dépend de votre parc et se fixe après un premier échange sur votre installation. Devis gratuit et sans engagement. Prix nets, TVA non applicable (art. 293 B du CGI). Et si vous cherchez le site et la sécurité ensemble, les <packs>packs</packs> couvrent les cas les plus courants.",
     "items": [
       { "title": "Diagnostic sécurité",            "description": "État des lieux de votre installation : points faibles, mauvaises configurations et axes d'amélioration. Rapport clair avec recommandations priorisées.", "tags": ["Analyse", "Recommandations", "Rapport"] },
       { "title": "Administration systèmes",        "description": "Gestion de vos serveurs Linux/Windows, routeurs et firewalls. Supervision avec Zabbix, mises à jour et interventions rapides.",                                              "tags": ["Linux", "Windows Server", "Zabbix"] },
@@ -144,6 +144,7 @@
         }
       ],
       "ownershipNote": "Dans les trois cas, le code de votre site vous est livré sous licence libre : aucun abonnement n'est nécessaire pour le garder en ligne.",
+      "vatNote": "Prix nets : TVA non applicable, article 293 B du CGI.",
       "maintenanceTitle": "Maintenance & hébergement",
       "maintenanceIntro": "Votre site entre de bonnes mains : deux formules mensuelles, sans engagement.",
       "maintenanceTiers": [
@@ -178,6 +179,7 @@
     "title": "Le site et la sécurité dans le même devis",
     "intro": "Un site tout neuf posé sur une installation qui prend l'eau ne protège personne. Ces trois forfaits réunissent la création web et le volet sécurité en une seule prestation, à un prix inférieur à la somme des deux. Ils couvrent les situations les plus courantes ; tout le reste se fait sur devis.",
     "listLabel": "À la carte",
+    "vatNote": "Prix nets : TVA non applicable, article 293 B du CGI.",
     "savingLabel": "vous économisez",
     "ctaLabel": "Demander ce pack",
     "items": [
@@ -190,7 +192,7 @@
         "note": "Réservé aux associations déclarées",
         "description": "Pour une association qui part de zéro : une vitrine propre, un premier regard sur sa sécurité, et un mois pour prendre ses marques sans se soucier de l'hébergement.",
         "features": [
-          "Site vitrine one-page, au tarif association",
+          "Site vitrine one-page au tarif association (800 € au lieu de 1 200 €)",
           "Diagnostic sécurité simplifié, avec rapport écrit",
           "1 mois d'hébergement et de maintenance inclus",
           "Formulaire de contact conforme au RGPD",
@@ -244,7 +246,7 @@
       "Réponse sous 24 h ouvrées, première intervention planifiée sous 48 à 72 heures."
     ],
     "alacarteTitle": "Aucun ne correspond ?",
-    "alacarteBody": "Les prestations existent aussi séparément : la création web a sa propre grille tarifaire, et le volet sécurité se chiffre après un premier échange sur votre installation.",
+    "alacarteBody": "Les prestations existent aussi séparément : la création web a sa propre grille tarifaire, et le volet sécurité part de 500 € pour un diagnostic simplifié et de 900 € pour un audit complet.",
     "alacarteWeb": "Voir les tarifs web",
     "alacarteServices": "Voir les prestations sécurité"
   },

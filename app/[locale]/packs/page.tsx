@@ -143,7 +143,7 @@ export default async function Packs({
             <p className="text-ink-soft leading-relaxed">{t("intro")}</p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mb-16">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mb-5">
             {items.map((pack) => (
               <PackCard
                 key={pack.name}
@@ -154,6 +154,7 @@ export default async function Packs({
               />
             ))}
           </div>
+          <p className="text-xs text-ink-dim mb-16">{t("vatNote")}</p>
 
           <div className="rounded-2xl border border-border bg-surf-mid p-8 md:p-10 mb-12">
             <h2 className="text-xl md:text-2xl font-black text-ink mb-6 leading-tight">

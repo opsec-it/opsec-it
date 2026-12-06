@@ -112,10 +112,13 @@ export default function Services() {
             {t("title")}
           </h2>
           <p className="text-ink-soft max-w-lg leading-relaxed">{t("intro")}</p>
-          {/* Le volet sécurité reste sans prix affiché : un audit dépend du parc,
-              et un montant au mur devient un plafond en négociation. Le silence
-              total, en revanche, laisse croire que c'est hors de prix, d'où cette
-              ligne, qui dit pourquoi et où trouver un tarif ferme. */}
+          {/* Deux prix d'appel affichés en « à partir de » (décision du 2026-12-06).
+              Ils se déduisaient déjà des prix à la carte de /packs (1 360 − 800 − 60
+              = 500 ; 2 400 − 1 200 − 300 = 900) : les taire ne protégeait rien et
+              cachait le produit d'appel. « À partir de » pose un plancher, pas un
+              plafond ; le reste du volet sécurité se chiffre toujours sur devis.
+              Si les prix à la carte des packs changent, mettre ces deux montants
+              à jour dans messages/{fr,en}.json. */}
           <p className="text-sm text-ink-dim max-w-xl leading-relaxed mt-4">
             {t.rich("pricingNote", {
               packs: (chunks) => (
