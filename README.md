@@ -82,7 +82,7 @@ depuis `contact@opsec-it.fr`, dans cet ordre — l'inverse casse les envois :
      dashboard la replie à l'affichage. Elle fait 218 caractères, donc elle tient
      dans une seule chaîne TXT (pas de découpage à 255).
 
-   Le SPF de la racine — `v=spf1 mx ~all` — **n'est pas à toucher ici** : Resend
+   Le SPF de la racine — `v=spf1 mx -all` — **n'est pas à toucher ici** : Resend
    signe l'enveloppe depuis `send.opsec-it.fr`, et le DMARC du domaine étant en
    alignement relâché (`aspf=r`, `adkim=r`), le sous-domaine s'aligne tout seul.
    Ne pas passer `adkim`/`aspf` en strict : ça casserait cet alignement.
@@ -97,15 +97,16 @@ Contrôler avant et après avec `scripts/check-email-dns.sh`.
 
 ### Durcissement DMARC, une fois les envois stabilisés
 
-Le SPF racine est en `~all` (softfail) et le DMARC en `p=none` (observation) :
-aucune usurpation n'est donc réellement bloquée aujourd'hui. La montée se fait
-dans cet ordre, jamais l'inverse :
+Le SPF racine est en `-all` depuis l'étape 2 (relevé dans le DNS le
+2026-12-06), mais le DMARC reste en `p=none; sp=none` (observation) : un
+message usurpé qui échoue n'est donc toujours ni mis en quarantaine ni rejeté
+sur consigne du domaine. La montée se fait dans cet ordre, jamais l'inverse :
 
 1. Vérifier que la boîte Hetzner sort en `spf=pass` **et** `dkim=pass` — envoi de
    test vers une adresse Gmail, puis « Afficher l'original », en-tête
    `Authentication-Results`. C'est le cas : l'IP sortante est celle du MX, donc
    couverte par `mx`, et Hetzner signe déjà avec le sélecteur `default2607`.
-2. Passer le SPF racine en `v=spf1 mx -all`.
+2. ~~Passer le SPF racine en `v=spf1 mx -all`.~~ Fait.
 3. Relire les rapports `rua` pour confirmer l'inventaire des expéditeurs
    légitimes — c'est l'unique source fiable, et elle est déjà alimentée.
 4. `p=quarantine; sp=quarantine; pct=25` → `pct=100` → `p=reject; sp=reject`, une
