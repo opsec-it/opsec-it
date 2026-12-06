@@ -25,6 +25,8 @@ type Tier = {
   sub: string;
   from: boolean;
   note?: string;
+  // Paiement à l'année (maintenance uniquement) : deux mois offerts.
+  annual?: string;
   description: string;
   features: string[];
   highlight: boolean;
@@ -58,6 +60,11 @@ function TierCard({ tier, fromLabel, ctaLabel }: { tier: Tier; fromLabel: string
       <p className={`text-sm font-medium mb-4 ${tier.highlight ? "text-surf/80" : "text-ink-soft"}`}>
         ≈ {tier.priceXpf}{tier.sub && ` ${tier.sub}`}
       </p>
+      {tier.annual && (
+        <p className={`text-xs font-medium -mt-2 mb-4 ${tier.highlight ? "text-surf/80" : "text-green"}`}>
+          {tier.annual}
+        </p>
+      )}
       {tier.note && (
         <p className={`text-xs font-semibold mb-4 ${tier.highlight ? "text-surf/90" : "text-amber"}`}>
           {tier.note}

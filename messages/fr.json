@@ -88,7 +88,7 @@
       { "title": "Design & identité",  "description": "Création de charte graphique, maquettes et intégration. Un site à votre image, cohérent avec votre communication.",                              "tags": ["UI/UX", "Charte graphique", "Figma"] },
       { "title": "SEO & performance",  "description": "Optimisation du référencement naturel et des performances : Core Web Vitals, balises, sitemap. Pour être trouvé sur Google.",                    "tags": ["SEO", "Core Web Vitals", "Lighthouse"] },
       { "title": "Reprise de site",    "description": "Votre site est sur Wix ou une IA l'a écrit ? Je le reprends : diagnostic, rapatriement chez l'hébergeur de votre choix, et un code qui devient le vôtre. Refonte comprise si besoin.", "tags": ["Wix", "Sites IA", "Rapatriement"] },
-      { "title": "Maintenance",        "description": "Mises à jour régulières, sauvegardes automatiques, surveillance de disponibilité et corrections rapides. Votre site entre de bonnes mains.",     "tags": ["Hébergement", "Backup", "Support"] }
+      { "title": "Maintenance",        "description": "Mises à jour régulières, sauvegardes automatiques, surveillance de disponibilité, failles critiques corrigées sous 72 h. Votre site entre de bonnes mains.",     "tags": ["Hébergement", "Backup", "Support"] }
     ],
     "openSource": {
       "kicker": "Code ouvert",
@@ -164,6 +164,7 @@
           "priceXpf": "405 700 F CFP",
           "sub": "",
           "from": true,
+          "note": "Maintenance recommandée : Sérénité",
           "description": "Jusqu'à 5 pages + back-office pour gérer vos contenus en autonomie.",
           "features": ["Jusqu'à 5 pages", "CMS intégré (admin simple)", "Blog ou actualités", "SEO avancé", "Formation à la prise en main"],
           "highlight": true
@@ -172,7 +173,7 @@
       "ownershipNote": "Dans les trois cas, le code de votre site vous est livré sous licence libre : aucun abonnement n'est nécessaire pour le garder en ligne.",
       "vatNote": "Prix nets : TVA non applicable, article 293 B du CGI.",
       "maintenanceTitle": "Maintenance & hébergement",
-      "maintenanceIntro": "Votre site entre de bonnes mains : deux formules mensuelles, sans engagement.",
+      "maintenanceIntro": "Votre site entre de bonnes mains : deux formules, au mois sans engagement, ou à l'année avec deux mois offerts.",
       "maintenanceTiers": [
         {
           "name": "Essentiel",
@@ -180,8 +181,9 @@
           "priceXpf": "7 200 F CFP",
           "sub": "/ mois",
           "from": false,
-          "description": "L'essentiel pour un site sain : hébergement, mises à jour, sauvegardes.",
-          "features": ["Hébergement inclus", "Mises à jour mensuelles", "Sauvegardes automatiques", "Surveillance de disponibilité", "Support facturé à l'heure"],
+          "annual": "Ou 600 €/an (71 600 F CFP) : deux mois offerts",
+          "description": "L'essentiel pour un site sain : hébergement, sécurité, sauvegardes.",
+          "features": ["Hébergement inclus, ou sur votre hébergeur au même prix", "Faille critique corrigée sous 72 h après publication du correctif", "Mises à jour de fond chaque mois", "Sauvegardes automatiques", "Surveillance de disponibilité", "Support à 60 €/h (7 200 F CFP)"],
           "highlight": false
         },
         {
@@ -190,6 +192,7 @@
           "priceXpf": "11 900 F CFP",
           "sub": "/ mois",
           "from": false,
+          "annual": "Ou 1 000 €/an (119 300 F CFP) : deux mois offerts",
           "description": "Tranquillité complète : tout Essentiel, plus support et suivi régulier.",
           "features": ["Tout le forfait Essentiel", "1h de support / mois incluse", "Rapport mensuel d'activité", "Priorité d'intervention"],
           "highlight": false

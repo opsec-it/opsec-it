@@ -88,7 +88,7 @@
       { "title": "Design & branding",  "description": "Brand guidelines, mockups and implementation. A site that reflects you, consistent with your communication.",                  "tags": ["UI/UX", "Brand guide", "Figma"] },
       { "title": "SEO & performance",  "description": "Natural search and performance optimization: Core Web Vitals, tags, sitemap. To be found on Google.",                          "tags": ["SEO", "Core Web Vitals", "Lighthouse"] },
       { "title": "Site takeover",      "description": "Is your site on Wix, or was it written by an AI? I take it over: assessment, migration to the host of your choice, and code that becomes yours. Redesign included if needed.", "tags": ["Wix", "AI-built sites", "Migration"] },
-      { "title": "Maintenance",        "description": "Regular updates, automatic backups, availability monitoring and rapid fixes. Your site in good hands.",                          "tags": ["Hosting", "Backup", "Support"] }
+      { "title": "Maintenance",        "description": "Regular updates, automatic backups, availability monitoring, critical vulnerabilities fixed within 72h. Your site in good hands.",                          "tags": ["Hosting", "Backup", "Support"] }
     ],
     "openSource": {
       "kicker": "Open source",
@@ -164,6 +164,7 @@
           "priceXpf": "405,700 CFP",
           "sub": "",
           "from": true,
+          "note": "Recommended maintenance: Peace of mind",
           "description": "Up to 5 pages + back-office to manage your content autonomously.",
           "features": ["Up to 5 pages", "Built-in CMS (simple admin)", "Blog or news", "Advanced SEO", "Onboarding training"],
           "highlight": true
@@ -172,7 +173,7 @@
       "ownershipNote": "In all three cases, your site's code is delivered to you under a free licence: no subscription is needed to keep it online.",
       "vatNote": "Net prices: VAT not applicable (French tax code, art. 293 B).",
       "maintenanceTitle": "Maintenance & hosting",
-      "maintenanceIntro": "Your site in good hands: two monthly plans, no commitment.",
+      "maintenanceIntro": "Your site in good hands: two plans, monthly with no commitment, or yearly with two months free.",
       "maintenanceTiers": [
         {
           "name": "Essential",
@@ -180,8 +181,9 @@
           "priceXpf": "7,200 CFP",
           "sub": "/ month",
           "from": false,
-          "description": "The essentials for a healthy site: hosting, updates, backups.",
-          "features": ["Hosting included", "Monthly updates", "Automatic backups", "Availability monitoring", "Support billed hourly"],
+          "annual": "Or €600/year (71,600 CFP): two months free",
+          "description": "The essentials for a healthy site: hosting, security, backups.",
+          "features": ["Hosting included, or on your own host at the same price", "Critical vulnerability fixed within 72h of the patch release", "In-depth updates every month", "Automatic backups", "Availability monitoring", "Support at €60/h (7,200 CFP)"],
           "highlight": false
         },
         {
@@ -190,6 +192,7 @@
           "priceXpf": "11,900 CFP",
           "sub": "/ month",
           "from": false,
+          "annual": "Or €1,000/year (119,300 CFP): two months free",
           "description": "Complete peace of mind: everything in Essential, plus support and regular follow-up.",
           "features": ["Everything in Essential", "1h of support / month included", "Monthly activity report", "Priority response"],
           "highlight": false
