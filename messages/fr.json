@@ -99,7 +99,7 @@
         { "title": "Aucun prestataire obligatoire", "description": "Le code est standard et documenté. N'importe quel développeur peut reprendre la suite : moi compris, mais pas seulement." },
         { "title": "Rien à croire sur parole", "description": "Le site que vous lisez est lui-même publié sous licence AGPL-3.0. Vous pouvez vérifier comment il est fait avant de me confier le vôtre." }
       ],
-      "clone": "git clone https://github.com/syoul46/opsec-it",
+      "clone": "git clone https://github.com/opsec-it/opsec-it",
       "repoLabel": "Voir le code de ce site",
       "licenseLabel": "AGPL-3.0"
     },

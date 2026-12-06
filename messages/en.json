@@ -99,7 +99,7 @@
         { "title": "No mandatory provider", "description": "The code is standard and documented. Any developer can take over: me included, but not only me." },
         { "title": "Nothing to take on trust", "description": "The site you are reading is itself published under the AGPL-3.0 licence. You can check how it is built before trusting me with yours." }
       ],
-      "clone": "git clone https://github.com/syoul46/opsec-it",
+      "clone": "git clone https://github.com/opsec-it/opsec-it",
       "repoLabel": "See this site's code",
       "licenseLabel": "AGPL-3.0"
     },
