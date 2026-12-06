@@ -458,7 +458,7 @@
         },
         "cookies": {
           "title": "Cookies",
-          "body": "This site uses <strong>no tracking or audience measurement cookies</strong>. Only strictly necessary technical cookies may be deposited (if applicable, none to date)."
+          "body": "This site uses <strong>no tracking or audience measurement cookies</strong>. It sets a single cookie, <strong>NEXT_LOCALE</strong>, which remembers the display language (French or English): it holds no identifier, is read only by this site and is deleted when you close your browser. If you change the display theme, that choice is kept in your browser's local storage and is never sent to the server. Being strictly necessary to the service you request, these two items are exempt from consent."
         },
         "security": {
           "title": "Security",

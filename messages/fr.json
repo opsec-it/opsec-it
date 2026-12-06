@@ -458,7 +458,7 @@
         },
         "cookies": {
           "title": "Cookies",
-          "body": "Ce site n'utilise <strong>aucun cookie de suivi ni de mesure d'audience</strong>. Seuls des cookies techniques strictement nécessaires peuvent être déposés (le cas échéant, aucun à ce jour)."
+          "body": "Ce site n'utilise <strong>aucun cookie de suivi ni de mesure d'audience</strong>. Il dépose un seul cookie, <strong>NEXT_LOCALE</strong>, qui retient la langue d'affichage (français ou anglais) : il ne contient aucun identifiant, n'est lu que par ce site et s'efface à la fermeture du navigateur. Si vous changez le thème d'affichage, ce choix est conservé dans le stockage local de votre navigateur, sans être transmis au serveur. Strictement nécessaires au service que vous demandez, ces deux éléments sont dispensés de consentement."
         },
         "security": {
           "title": "Sécurité",
