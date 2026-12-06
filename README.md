@@ -158,15 +158,28 @@ Le site tourne sur un CX23 Hetzner (Nuremberg). Caddy assure la terminaison TLS 
 le certificat Let's Encrypt ; le conteneur n'écoute que sur `127.0.0.1:3000` et
 n'est jamais exposé directement.
 
-Redéployer (le serveur suit `main`) :
+Redéployer (le serveur suit `main` du miroir public `opsec-it/opsec-it`) :
 
 ```bash
-ssh root@<serveur>
-cd /opt/opsec-it && git pull && docker compose -f deploy/docker-compose.yml up -d --build
+ssh <utilisateur>@<serveur>
+cd /opt/opsec-it
+sudo docker tag opsec-it:local opsec-it:avant-<motif>   # retour arrière possible
+sudo git pull --ff-only
+sudo docker compose -f deploy/docker-compose.yml up -d --build
 ```
 
+La connexion en `root` est refusée sur le serveur (`PermitRootLogin no`) : on entre
+avec un compte nominatif, puis `sudo`. Le `sudo` vaut aussi pour git : `/opt/opsec-it`
+appartient à root, et git refuse d'y travailler depuis un autre compte
+(« dubious ownership »). Le dépôt est tiré par une clé de déploiement en lecture
+seule, propre à root.
+
+Retour arrière : `sudo docker tag opsec-it:avant-<motif> opsec-it:local`, puis
+`sudo docker compose -f deploy/docker-compose.yml up -d` (sans `--build`).
+
 Tout est dans `deploy/` : `docker-compose.yml` (le conteneur), `opsec-it.caddy` (le
-vhost, à installer dans `/etc/caddy/conf.d/`) et `.env` (non commité, `RESEND_API_KEY`).
+vhost, à installer dans `/etc/caddy/conf.d/`) et `.env` (non commité, chmod 600 :
+`RESEND_API_KEY`, `CONTACT_TO`, `CONTACT_FROM`).
 
 En local, `npm run dev` suffit ; pour tester l'image telle qu'elle tourne en prod :
 
