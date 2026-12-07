@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="OPSEC-IT"><title>OPSEC-IT</title><g transform="translate(69.91 26.00) scale(2.0909) translate(-167 -142)" fill="none" stroke="#D2742F" stroke-width="14" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M256 156 L181 188 V250 C181 299 211 333 256 355 C301 333 331 299 331 250 V188 Z"/>
+    <path d="M218 229 H293 L255 290 Z"/>
+    <g fill="#D2742F" stroke="none"><circle cx="218" cy="229" r="18"/><circle cx="293" cy="229" r="18"/><circle cx="255" cy="290" r="21"/></g>
+  </g></svg>

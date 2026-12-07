@@ -196,7 +196,7 @@ vous devez en publier les sources.
 
 Ne sont **pas** couverts par cette licence et restent tous droits réservés :
 
-- la marque **OPSEC-IT**, son logo (`public/logo.webp`) et le nom Sylvestre MIGNOT ;
+- la marque **OPSEC-IT**, ses logos (`public/logo.webp`, `brand/`) et le nom Sylvestre MIGNOT ;
 - le portrait `public/sylvestre.jpg` et les images d'arrière-plan `public/bg/` ;
 - les glyphes tiki de `components/ui/tiki.tsx`, dérivés d'un pack graphique privé ;
 - les contenus éditoriaux de `messages/` — en particulier les témoignages clients,
