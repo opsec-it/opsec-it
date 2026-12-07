@@ -1,12 +1,13 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useTranslations } from "next-intl";
 import SectionWrapper from "@/components/ui/SectionWrapper";
 import Watermark from "@/components/ui/Watermark";
+import { countLinks } from "@/lib/liens";
 import { Send, ExternalLink, Mail, CheckCircle, AlertCircle, Clock } from "lucide-react";
 
 const inputBase =
@@ -16,6 +17,10 @@ const inputBase =
 const labelBase = "block text-xs font-semibold text-ink-soft uppercase tracking-wider mb-1.5";
 
 type Subject = { value: string; label: string };
+
+// Le serveur refuse un jeton de moins de 3 s (TOKEN_MIN_AGE_MS dans
+// app/api/contact/route.ts). Marge de 500 ms pour ne pas échouer à la limite.
+const TOKEN_WAIT_MS = 3_500;
 
 export default function Contact() {
   const t = useTranslations("contact");
@@ -32,7 +37,10 @@ export default function Contact() {
         societe: z.string().min(2, tErr("org")).max(150),
         email:   z.string().email(tErr("email")).max(200),
         objet:   z.enum(["audit", "administration", "cloud", "creation-web", "reprise", "pack", "urgence", "autre"]),
-        message: z.string().min(20, tErr("message")).max(5000),
+        // Les liens sont refusés (cf. lib/liens.ts) : dit ici, sous le champ,
+        // avant l'envoi. Le serveur refait le contrôle, c'est lui qui fait foi.
+        message: z.string().min(20, tErr("message")).max(5000)
+          .refine((v) => countLinks(v) === 0, tErr("links")),
         // Honeypot : accepté rempli côté client aussi. Avec `.max(0)`, un
         // gestionnaire de mots de passe qui remplit le champ bloquait la
         // soumission sans message visible — le champ est aria-hidden et hors
@@ -44,15 +52,48 @@ export default function Contact() {
   type FormData = z.infer<typeof schema>;
 
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
+  // Motif affiché en cas d'échec. « links » : le serveur a refusé un lien que le
+  // contrôle ci-dessus n'a pas vu (dans le nom ou la société).
+  const [errKey, setErrKey] = useState<"send" | "links">("send");
   const { register, handleSubmit, reset, formState: { errors } } = useForm<FormData>({ resolver: zodResolver(schema) });
+
+  // Jeton horodaté : demandé au chargement, joint à l'envoi. Il prouve au
+  // serveur que la page a été ouverte avant le POST. Dans une ref et non un
+  // état : il ne s'affiche nulle part, inutile de redessiner le formulaire.
+  const jeton = useRef("");
+  const fetchJeton = useCallback(async () => {
+    try {
+      const res = await fetch("/api/contact", { cache: "no-store" });
+      if (res.ok) jeton.current = (await res.json()).jeton ?? "";
+    } catch { /* sans jeton, l'envoi recevra un 409 et retentera */ }
+  }, []);
+  useEffect(() => { void fetchJeton(); }, [fetchJeton]);
 
   const onSubmit = async (data: FormData) => {
     setStatus("loading");
+    const send = () =>
+      fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...data, jeton: jeton.current }),
+      });
     try {
-      const res = await fetch("/api/contact", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) });
+      let res = await send();
+      // 409 = jeton refusé : page ouverte depuis plus de deux heures, serveur
+      // redémarré entre-temps, ou jeton jamais reçu. On en redemande un, on
+      // attend l'âge minimal, on renvoie une fois. Le visiteur ne voit qu'un
+      // envoi plus long, pas une erreur dont il ne pourrait rien faire.
+      if (res.status === 409) {
+        await fetchJeton();
+        await new Promise((r) => setTimeout(r, TOKEN_WAIT_MS));
+        res = await send();
+      }
+      if (res.status === 422) { setErrKey("links"); setStatus("error"); return; }
       if (!res.ok) throw new Error();
       setStatus("success"); reset();
-    } catch { setStatus("error"); }
+      // Pour « Envoyer un autre message ».
+      void fetchJeton();
+    } catch { setErrKey("send"); setStatus("error"); }
   };
 
   const req = tForm("required");
@@ -136,7 +177,7 @@ export default function Contact() {
                 {status === "error" && (
                   <div role="alert" className="flex items-center gap-2 text-sm text-red-300 bg-red-500/10 border border-red-500/30 rounded-xl p-3">
                     <AlertCircle className="w-4 h-4 flex-shrink-0" />
-                    {tErr("send")}
+                    {tErr(errKey)}
                   </div>
                 )}
                 <div className="flex items-center gap-4 pt-1">

@@ -368,6 +368,7 @@
       "org": "Organisation requise",
       "email": "Email invalide",
       "message": "Message trop court (20 caractères minimum)",
+      "links": "Les liens ne sont pas acceptés dans ce formulaire. Décrivez votre besoin en quelques lignes.",
       "send": "Erreur lors de l'envoi. Contactez-moi directement par email."
     },
     "success": {
